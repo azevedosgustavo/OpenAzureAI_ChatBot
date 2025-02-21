@@ -77,7 +77,7 @@ export default function ChatbotPopup() {
           <div className="p-3 border-t flex items-center bg-white">
             <input 
               className="flex-1 border rounded-lg p-2 focus:outline-none focus:ring-2 focus:ring-blue-500 
-              bg-white text-gray-900 dark:bg-gray-800 dark:text-white" 
+             bg-white text-black" 
               value={input} 
               onKeyDown={(e) => e.key ==="Enter"&& sendMessage()}
               onChange={(e) => setInput(e.target.value)} 
