@@ -1,0 +1,34 @@
+import { NextResponse } from "next/server";
+
+const CONTENT_FILE = process.env.SYSTEM_CONTENT_FILE || "";
+const AZUREOPENAI_URI = process.env.SYSTEM_AZUREOPENAI_URI || "";
+const AZUREOPENAI_APIKEY = process.env.SYSTEM_AZUREOPENAI_APIKEY || "";
+const AZUREOPENAI_TEMPERATURE = process.env.SYSTEM_AZUREOPENAI_TEMPERATURE || "";
+const AZUREOPENAI_TOPP = process.env.SYSTEM_AZUREOPENAI_TOPP || "";
+const AZUREOPENAI_MAXTOKENS = process.env.SYSTEM_AZUREOPENAI_MAXTOKENS || "";
+const AZURESEARCHAI_URI = process.env.SYSTEM_AZURESEARCHAI_URI || "";
+const AZURESEARCHAI_APIKEY = process.env.SYSTEM_AZURESEARCHAI_APIKEY || "";
+const AZURESEARCHAI_INDEX = process.env.SYSTEM_AZURESEARCHAI_INDEX || "";
+const DESIGN_WELCOME = process.env.SYSTEM_DESIGN_WELCOME || "";
+const DESIGN_BOTNAME = process.env.SYSTEM_DESIGN_BOTNAME || "";
+const DESIGN_ASSISTANTNAME = process.env.SYSTEM_DESIGN_ASSISTANTNAME || "";
+
+export async function GET() {
+  try {
+    const content ={ 
+            AZUREOPENAI_URI: AZUREOPENAI_URI, 
+            AZUREOPENAI_APIKEY: AZUREOPENAI_APIKEY,
+            AZUREOPENAI_TEMPERATURE: AZUREOPENAI_TEMPERATURE,
+            AZUREOPENAI_TOPP: AZUREOPENAI_TOPP,
+            AZUREOPENAI_MAXTOKENS: AZUREOPENAI_MAXTOKENS, 
+            AZURESEARCHAI_URI: AZURESEARCHAI_URI, 
+            AZURESEARCHAI_INDEX: AZURESEARCHAI_INDEX, 
+            AZURESEARCHAI_APIKEY : AZURESEARCHAI_APIKEY, 
+            DESIGN_WELCOME : DESIGN_WELCOME, 
+            DESIGN_BOTNAME: DESIGN_BOTNAME,
+            DESIGN_ASSISTANTNAME: DESIGN_ASSISTANTNAME};
+    return NextResponse.json({ content });
+  } catch (error) {
+    return NextResponse.json({ error: "System Parameters no load" }, { status: 500 });
+  }
+}
