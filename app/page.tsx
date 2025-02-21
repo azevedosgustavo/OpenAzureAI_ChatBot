@@ -1,7 +1,5 @@
 import Head from "next/head";
-import ChatbotPopup from "@/components/chatbotpopup";
 import ChatbotPopup2 from "@/components/chatbotpopup2";
-import ChatbotPopup3 from "@/components/chatbotpopup3";
 
 export default function Home() {
   return (
