@@ -1,6 +1,5 @@
 import { NextResponse } from "next/server";
 
-const CONTENT_FILE = process.env.SYSTEM_CONTENT_FILE || "";
 const AZUREOPENAI_URI = process.env.SYSTEM_AZUREOPENAI_URI || "";
 const AZUREOPENAI_APIKEY = process.env.SYSTEM_AZUREOPENAI_APIKEY || "";
 const AZUREOPENAI_TEMPERATURE = process.env.SYSTEM_AZUREOPENAI_TEMPERATURE || "";
@@ -29,6 +28,6 @@ export async function GET() {
             DESIGN_ASSISTANTNAME: DESIGN_ASSISTANTNAME};
     return NextResponse.json({ content });
   } catch (error) {
-    return NextResponse.json({ error: "System Parameters no load" }, { status: 500 });
+    return NextResponse.json({ error: error }, { status: 500 });
   }
 }
