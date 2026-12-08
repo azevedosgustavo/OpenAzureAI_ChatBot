@@ -1,10 +1,10 @@
 # Configurações da API
-$apiKey = "BbwDnqldqJyR34nxU5pIpOwozj5jn12EYAgKJxOqUudH7KBm7Xw5JQQJ99BBACYeBjFXJ3w3AAABACOG9CCD"
-$searchApiKey = "9cvJ7C56Y5gISM68QXdvLKP5GDQpOkkjlOMSCUjNpXAzSeAHrgWO"
-$openAiEndpoint = "https://techmeraiopenaiservice.openai.azure.com"
+$apiKey = $env:SYSTEM_AZUREOPENAI_APIKEY
+$searchApiKey = $env:SYSTEM_AZURESEARCHAI_APIKEY
+$openAiEndpoint = $env:SYSTEM_AZUREOPENAI_URI # URI completa (já inclui /openai/deployments/...)
 $deploymentId = "HRBOT_gpt_4o"
-$searchEndpoint = "https://techmeraisearch099285489338.search.windows.net/"
-$indexName = "vector-hrbot-document2"
+$searchEndpoint = $env:SYSTEM_AZURESEARCHAI_URI
+$indexName = $env:SYSTEM_AZURESEARCHAI_INDEX
 
 # Define a pergunta para o OpenAI
 $userInput = "I have been with the company for 5 years, how many vacation days am I entitled to?"
@@ -31,7 +31,7 @@ $body = @{
 } | ConvertTo-Json -Depth 10  # Converte para JSON com profundidade correta
 
 # Faz a requisição para o OpenAI
-$response = Invoke-RestMethod -Uri "$openAiEndpoint/openai/deployments/$deploymentId/chat/completions?api-version=2024-10-21" `
+$response = Invoke-RestMethod -Uri $openAiEndpoint `
     -Method Post `
     -Body $body `
     -Headers @{
